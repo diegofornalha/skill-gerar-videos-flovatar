@@ -83,16 +83,18 @@ marcada de uma rodada é o que liga o relógio dela).
   Navegador do app: ele toma a tela da pessoa.
 - Os ajudantes (subagentes) do chat são os construtores e revisores.
 
-## Um vídeo por conversa
-Se a primeira mensagem começa com "Vídeo vNNN da série do Flovatar" (a pessoa ou um script abriu uma conversa só
-para ele):
+## Um vídeo por conversa (quando o maestro abre a conversa)
+O maestro (`$P/maestro.mjs`) é um script do Mac que toca a fila sem IA: ele abre **uma conversa por vídeo** no app e
+manda "continue" quando ela para. Quem liga e desliga o maestro é a pessoa (`--instalar`, `--parar`, `--vagas N`);
+você não o roda. Se a primeira mensagem começa com "Vídeo vNNN da série do Flovatar":
 - Faça **só esse vídeo**, do ponto em que estiver até o `pronto.sh commit`. Não pegue outro número.
 - Use um construtor e depois um revisor, cada um em **primeiro plano** (ferramenta Agent com
   `run_in_background: false`), esperando o relatório dentro da mesma resposta. No app, o ajudante em segundo plano
   é cortado 10 minutos depois que a resposta termina e o vídeo fica parado. Nunca termine a resposta com "fico
   aguardando o relatório".
 - O ajudante atualiza o `ESTADO-HANDOFF.md` da história **a cada etapa**. É dele que a retomada parte.
-- Quando o vídeo estiver no commit, termine com uma linha: `vNNN pronto: <commit>`.
+- Quando o vídeo estiver no commit, termine com uma linha: `vNNN pronto: <commit>`. O maestro arquiva a conversa e abre a
+  do próximo vídeo.
 
 ## Retomada ("Continue de onde parou")
 A resposta pode ser cortada pelo limite de uso ou por um erro. Ao receber "Continue de onde parou o vídeo vNNN":
